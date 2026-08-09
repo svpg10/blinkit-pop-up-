@@ -1,0 +1,55 @@
+// prisma/schema.prisma
+// Price Compare — relational schema for product ↔ listing ↔ price snapshots.
+// SQLite for local dev; change provider to "postgresql" for production.
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Platform {
+  id       Int              @id @default(autoincrement())
+  name     String           @unique // "flipkart" | "amazon" | "blinkit" | "zepto" | "instamart"
+  type     String           // "ecommerce" | "quick_commerce"
+  baseUrl  String
+  listings ProductListing[]
+}
+
+model Product {
+  id            Int              @id @default(autoincrement())
+  canonicalName String
+  brand         String?
+  category      String?
+  imageUrl      String?
+  listings      ProductListing[]
+}
+
+model ProductListing {
+  id          Int             @id @default(autoincrement())
+  productId   Int
+  product     Product         @relation(fields: [productId], references: [id])
+  platformId  Int
+  platform    Platform        @relation(fields: [platformId], references: [id])
+  externalUrl String
+  titleOnSite String
+  snapshots   PriceSnapshot[]
+
+  @@unique([platformId, externalUrl])
+}
+
+model PriceSnapshot {
+  id        Int            @id @default(autoincrement())
+  listingId Int
+  listing   ProductListing @relation(fields: [listingId], references: [id])
+  pincode   String?        // null for platforms that aren't pincode-based
+  price     Float
+  inStock   Boolean        @default(true)
+  fetchedAt DateTime       @default(now())
+
+  @@index([listingId, pincode, fetchedAt])
+}

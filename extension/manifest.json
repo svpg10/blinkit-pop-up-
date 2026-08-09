@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Price Compare",
+  "description": "Compare product prices across Amazon, Flipkart, Blinkit, Zepto, and Swiggy Instamart",
+  "version": "0.1",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://www.flipkart.com/*",
+    "https://www.amazon.in/*",
+    "https://blinkit.com/*",
+    "https://www.zeptonow.com/*",
+    "https://www.swiggy.com/instamart/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.flipkart.com/*",
+        "https://www.amazon.in/*",
+        "https://blinkit.com/*",
+        "https://www.zeptonow.com/*",
+        "https://www.swiggy.com/instamart/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Price Compare"
+  }
+}

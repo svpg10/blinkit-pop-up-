@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Compare</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <div class="logo-row">
+        <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="6" fill="url(#grad)"/>
+          <path d="M7 12L10.5 15.5L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="24" y2="24">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>Price Compare</h1>
+      </div>
+      <p class="subtitle">Get the best price across platforms</p>
+    </div>
+
+    <div class="popup-body">
+      <label for="pincode-input" class="input-label">Your Pincode</label>
+      <div class="input-group">
+        <input
+          type="text"
+          id="pincode-input"
+          maxlength="6"
+          placeholder="e.g. 110001"
+          autocomplete="off"
+          inputmode="numeric"
+          pattern="[0-9]*"
+        />
+        <button id="save-btn" class="save-btn">
+          <span class="btn-text">Save</span>
+          <span class="btn-check hidden">✓</span>
+        </button>
+      </div>
+      <p id="error-msg" class="error-msg hidden">Please enter a valid 6-digit pincode</p>
+      <p id="saved-msg" class="saved-msg hidden">Pincode saved successfully!</p>
+
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          Your pincode is used to get accurate prices from Blinkit, Zepto, and Swiggy Instamart. It's stored locally and never shared.
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-footer">
+      <div class="platforms">
+        <span class="platform-tag">Amazon</span>
+        <span class="platform-tag">Flipkart</span>
+        <span class="platform-tag">Blinkit</span>
+        <span class="platform-tag">Zepto</span>
+        <span class="platform-tag">Instamart</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
