@@ -49,17 +49,6 @@ backend/            Node/Express API
 | `/api/compare-cart` | POST | Compare a full cart and recommend the cheapest platform |
 | `/api/health` | GET | Health check |
 
-## Setup
-
-```bash
-cd backend
-npm install
-npx prisma migrate dev
-npm run db:seed
-npm run dev
-```
-
-Load `extension/` as an unpacked extension via `chrome://extensions` → Developer Mode → Load unpacked.
 
 ## Notes
 
